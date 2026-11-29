@@ -1,38 +1,59 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#245B58"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ufuk Lerndepot"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>So läuft deine Lernwoche</title>
 <style>body{font:18px/1.5 system-ui,-apple-system,sans-serif;background:#e2e8f0;margin:0;color:#17212b}
 main{max-width:30rem;margin:3rem auto;background:#fff;padding:1.5rem;border-radius:.5rem}
-input{font:inherit;width:100%;padding:.6rem;border:1px solid #64748b;border-radius:.3rem;margin:.5rem 0}
+/* Long German words in a title ("Flächennutzungsgrad") must wrap on a phone instead of pushing the page wider (Manu, 21 Nov 2026). */
+h1{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:33rem){main{margin:1.5rem 1rem}}
+input{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:1px solid #64748b;border-radius:.3rem;margin:.5rem 0}
 button{font:inherit;font-weight:600;padding:.7rem 1.2rem;border:0;border-radius:.3rem;background:#075985;color:#fff}
 #fehler{color:#b91c1c;font-weight:600}
+.rem{display:flex;gap:.6rem;align-items:center;margin:.4rem 0 1rem;font-size:16px}.rem input{width:auto;margin:0}
+button.link{background:none;color:#075985;text-decoration:underline;padding:0;font-weight:400;font-size:15px;margin-top:.8rem}
+#hinweis{color:#475569;font-size:15px}
 /* A remembered code is being used: show no form, only a quiet wait state, so moving between pages never flashes the code screen. */
 #wait{display:none;font-size:15px;color:#64748b;text-align:center;margin-top:30vh}
 #wait i{display:block;width:26px;height:26px;margin:0 auto 12px;border:3px solid #cbd5e1;border-top-color:#64748b;border-radius:50%;animation:spin .8s linear infinite}
 html.auto main{display:none}html.auto #wait{display:block}html.auto body{background:#f1f5f9}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#wait i{animation:none}}</style>
-<script>try{if(sessionStorage.getItem('ufuk-unlock-v1'))document.documentElement.className='auto'}catch(e){}</script></head>
+<script>try{var g=function(w,k){try{return window[w].getItem(k)}catch(e){return null}};if(g('sessionStorage','ufuk-unlock-v1')||g('localStorage','ufuk-remember-learner-v1')||(!g('sessionStorage','ufuk-admin-left-v1')&&g('localStorage','ufuk-remember-admin-v1')))document.documentElement.className='auto'}catch(e){}</script></head>
 <body><div id="wait" role="status"><i></i>Einen Moment …</div><main><h1>So läuft deine Lernwoche</h1>
 <p>Diese Seite ist geschützt. Gib den Zugangscode ein, den du von Manu bekommen hast.</p>
 <form id="f"><label for="c">Zugangscode</label><input id="c" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-<button type="submit">Öffnen</button></form><p id="fehler"></p></main>
+<label class="rem"><input type="checkbox" id="m" checked> Auf diesem Gerät merken</label>
+<button type="submit">Öffnen</button></form><p id="fehler"></p><p id="hinweis"></p><button type="button" class="link" id="vergessen">Auf diesem Gerät vergessen</button></main>
 <script>
-const BLOB = {"salt":"Y71+S5dCX4P6bzlmtODzWQ==","iv":"RDwVNErlT641RVfW","iter":250000,"data":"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"};
+const BLOB = {"salt":"qustmg0eUIm3ywpguOdSeQ==","iv":"CPGaby5jWWe+EE2/","iter":250000,"data":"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"};
 const ub = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-// Single unlock: after one successful unlock the code stays in this tab's sessionStorage only (cleared when the tab closes),
-// so further encrypted pages of this site open without asking again. Other tabs, devices and later visits ask again.
+// Single unlock: after one successful unlock the code stays in this tab's sessionStorage (cleared when the tab closes),
+// so further encrypted pages of this site open without asking again. Other tabs and devices ask again; later visits on the same device ask again
+// unless the box "Auf diesem Gerät merken" was ticked (then the code is also in localStorage, see below; PLAN016, Manu 29 Nov 2026).
 // Admin session (Manu only, separate admin code): once the admin code has been used in this tab, every page opened in the tab runs
 // with an "admin prelude" injected before any page code: storage is temporary, nothing is sent or downloaded, a banner says so.
-const SESSION_KEY = 'ufuk-unlock-v1', ADMIN_FLAG = 'ufuk-admin-v1', ADMIN_CODE = 'ufuk-admin-code-v1';
+const SESSION_KEY = 'ufuk-unlock-v1', ADMIN_FLAG = 'ufuk-admin-v1', ADMIN_CODE = 'ufuk-admin-code-v1', ADMIN_LEFT = 'ufuk-admin-left-v1';
+const LS_LEARNER = "ufuk-remember-learner-v1", LS_ADMIN = "ufuk-remember-admin-v1", PWA_HEAD = "<link rel=\"manifest\" href=\"manifest.webmanifest\"><meta name=\"theme-color\" content=\"#245B58\"><meta name=\"mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-capable\" content=\"yes\"><meta name=\"apple-mobile-web-app-title\" content=\"Ufuk Lerndepot\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\"><link rel=\"apple-touch-icon\" href=\"icons/apple-touch-icon.png\"><link rel=\"icon\" type=\"image/png\" href=\"icons/icon-192.png\">";
+// Remembered codes (PLAN016, Manu 29 Nov 2026): with the tick box "Auf diesem Gerät merken" (ticked by default) the code that opened the page is also kept in the
+// device's localStorage, one key for the learner code and one for the admin code, so the installed app opens without asking. Unticked or "vergessen": removed.
+// localStorage is read through this reference taken before any admin prelude can replace it; the remembered code is the only deliberate real write of an admin session.
+const ls = (function () { try { return window.localStorage; } catch (_) { return null; } })();
+const lget = (k) => { try { return ls ? ls.getItem(k) : null; } catch (_) { return null; } };
+const lset = (k, v) => { try { if (ls) ls.setItem(k, v); } catch (_) { /* blocked: the form asks again */ } };
+const ldel = (k) => { try { if (ls) ls.removeItem(k); } catch (_) { /* ignore */ } };
 const ADMIN_ONLY = BLOB.admin === true;
+// PLAN016 phase 3: the app's service worker (sw.js beside the pages; offline cache). Registered from the locked page too, so the shell is cached on the first visit.
+// Not for admin-only pages (a folder deeper, never cached). A missing sw.js (tests, old folders) is ignored.
+if (!ADMIN_ONLY && 'serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* no service worker: the site works as before */ }); });
 const fehler = document.getElementById('fehler');
 const ss = (function () { try { return window.sessionStorage; } catch (_) { return null; } })();
 const sget = (k) => { try { return ss ? ss.getItem(k) : null; } catch (_) { return null; } };
 const sset = (k, v) => { try { if (ss) ss.setItem(k, v); } catch (_) { /* blocked: the form asks again on the next page */ } };
 const sdel = (k) => { try { if (ss) ss.removeItem(k); } catch (_) { /* ignore */ } };
-function adminPrelude() {
+function adminPrelude(opts) {
+  opts = opts || {};
   var real = window.__UFUK_REAL_SESSION__; delete window.__UFUK_REAL_SESSION__;
   var mem = function () { var d = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; }, setItem: function (k, v) { d[k] = String(v); },
     removeItem: function (k) { delete d[k]; }, clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; }, get length() { return Object.keys(d).length; } }; };
@@ -42,29 +63,41 @@ function adminPrelude() {
   try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) { /* ignore */ }
   var bar = null, timer = null;
   function blocked() { if (!bar) return; bar.firstChild.textContent = 'Blocked in admin view: nothing is sent or downloaded.'; clearTimeout(timer);
-    timer = setTimeout(function () { bar.firstChild.textContent = 'Admin view: nothing is saved or sent.'; }, 3500); }
+    timer = setTimeout(function () { bar.firstChild.textContent = opts.downloads === true ? 'Admin view: nothing is sent. Files you save stay on this device.' : 'Admin view: nothing is saved or sent.'; }, 3500); }
   var nf = window.fetch;
+  // The one thing an admin session may send: the display switch of the site, a PUT of exactly one boolean to the site-flags record
+  // (the worker accepts it only with the admin token). Everything else stays blocked.
+  // (no regular expressions here: this function sits inside a template string, which would eat their backslashes)
+  function flagWrite(u, o) {
+    try {
+      if (typeof u !== 'string' || !o || String(o.method).toUpperCase() !== 'PUT' || (o.body !== '{"showFitToLearner":true}' && o.body !== '{"showFitToLearner":false}')) return false;
+      var x = new URL(u, location.href), parts = x.pathname.split('/');
+      return (x.protocol === 'https:' || x.hostname === '127.0.0.1') && !x.search && !x.hash && parts.length === 4 && parts[1] === 'api' && parts[2] === 'site-flags' && parts[3].length === 32;
+    } catch (e) { return false; }
+  }
   window.fetch = function (u, o) { var m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase();
+    if (flagWrite(u, o)) return nf.apply(this, arguments);
     if (m !== 'GET' && m !== 'HEAD') { blocked(); return Promise.reject(new TypeError('Admin view: sending is blocked')); } return nf.apply(this, arguments); };
   var xo = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function (m) { var u = String(m).toUpperCase();
     if (u !== 'GET' && u !== 'HEAD') { blocked(); throw new Error('Admin view: sending is blocked'); } return xo.apply(this, arguments); };
   navigator.sendBeacon = function () { blocked(); return false; };
-  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[download]'); if (a) { e.preventDefault(); e.stopPropagation(); blocked(); } }, true);
+  // Downloads are blocked, except on a page encrypted with --allow-downloads (the simulator): there only links to a blob the page built itself.
+  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[download]'); if (a) { if (opts.downloads === true && String(a.href).indexOf('blob:') === 0) return; e.preventDefault(); e.stopPropagation(); blocked(); } }, true);
   document.addEventListener('submit', function (e) { if (String(e.target && e.target.method).toLowerCase() === 'post') { e.preventDefault(); blocked(); } }, true);
   window.__UFUK_ADMIN__ = true;
-  window.__ufukAdminExit = function () { try { real.removeItem('ufuk-admin-v1'); real.removeItem('ufuk-admin-code-v1'); if (real.getItem('ufuk-admin-front-v1')) { real.removeItem('ufuk-admin-front-v1'); real.removeItem('ufuk-unlock-v1'); } } catch (e) { /* ignore */ } location.reload(); };   // entered with the admin code at the front door: leaving returns to the code screen, never to an ordinary session
+  window.__ufukAdminExit = function () { try { real.setItem('ufuk-admin-left-v1', '1'); real.removeItem('ufuk-admin-v1'); real.removeItem('ufuk-admin-code-v1'); if (real.getItem('ufuk-admin-front-v1')) { real.removeItem('ufuk-admin-front-v1'); real.removeItem('ufuk-unlock-v1'); } } catch (e) { /* ignore */ } location.reload(); };   // entered with the admin code at the front door: leaving returns to the code screen, never to an ordinary session
   window.__ufukAdminRealSession = real;
   document.addEventListener('DOMContentLoaded', function () {
     var st = document.createElement('style'); st.textContent = 'html{padding-top:38px}#ufuk-admin-bar{position:fixed;top:0;left:0;right:0;height:38px;z-index:2147483647;background:#7a3b00;color:#fff;font:600 14px/38px system-ui,sans-serif;display:flex;gap:12px;justify-content:center;align-items:center;padding:0 10px}#ufuk-admin-bar button{font:inherit;line-height:1;border:1px solid #fff;background:transparent;color:#fff;border-radius:6px;padding:0 10px;height:26px;cursor:pointer;display:inline-flex;align-items:center}';
     document.head.appendChild(st); bar = document.createElement('div'); bar.id = 'ufuk-admin-bar'; bar.setAttribute('role', 'status');
-    var t = document.createElement('span'); t.textContent = 'Admin view: nothing is saved or sent.'; bar.appendChild(t);
+    var t = document.createElement('span'); t.textContent = opts.downloads === true ? 'Admin view: nothing is sent. Files you save stay on this device.' : 'Admin view: nothing is saved or sent.'; bar.appendChild(t);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Leave admin'; b.addEventListener('click', function () { window.__ufukAdminExit(); }); bar.appendChild(b);
     document.body.insertBefore(bar, document.body.firstChild);
   });
 }
 function withPrelude(html) {
-  var tag = '<' + 'script>(' + adminPrelude.toString() + ')();<' + '/script>';
+  var tag = '<' + 'script>(' + adminPrelude.toString() + ')(' + JSON.stringify({ downloads: BLOB.downloads === true }) + ');<' + '/script>';
   var m = html.match(/<head[^>]*>/i);
   return m ? html.slice(0, m.index + m[0].length) + tag + html.slice(m.index + m[0].length) : tag + html;
 }
@@ -87,11 +120,19 @@ async function decryptWith(code) {
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: ub(BLOB.salt), iterations: BLOB.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(BLOB.iv) }, key, ub(BLOB.data)));
 }
-function show(res, code) {
+function withPwaHead(html) {   // PLAN016: the head of the decrypted page gets the app tags too (document.write replaces the outer head)
+  if (ADMIN_ONLY || /rel=["']manifest["']/i.test(html)) return html;
+  var m = html.match(/<head[^>]*>/i);
+  return m ? html.slice(0, m.index + m[0].length) + PWA_HEAD + html.slice(m.index + m[0].length) : html;
+}
+// remember: true = keep this code on the device, false = remove the remembered code of this kind, undefined (auto-unlock) = leave it as it is
+function show(res, code, remember) {
   let html = typeof res === 'string' ? res : res.html; const viaAdmin = typeof res !== 'string' && res.admin;
-  if (ADMIN_ONLY) { sset(ADMIN_FLAG, '1'); sset(ADMIN_CODE, code); }
-  else if (viaAdmin) { sset(ADMIN_FLAG, '1'); sset(ADMIN_CODE, code); sset('ufuk-admin-front-v1', '1'); if (res.access) sset(SESSION_KEY, res.access); }   // the admin code at the front door: always the read-only admin view
-  else sset(SESSION_KEY, code);
+  const keep = (k) => { if (remember === true) lset(k, code); else if (remember === false) ldel(k); };
+  if (ADMIN_ONLY) { sset(ADMIN_FLAG, '1'); sset(ADMIN_CODE, code); sdel(ADMIN_LEFT); keep(LS_ADMIN); }
+  else if (viaAdmin) { sset(ADMIN_FLAG, '1'); sset(ADMIN_CODE, code); sset('ufuk-admin-front-v1', '1'); sdel(ADMIN_LEFT); keep(LS_ADMIN); if (res.access) sset(SESSION_KEY, res.access); }   // the admin code at the front door: always the read-only admin view
+  else { sset(SESSION_KEY, code); keep(LS_LEARNER); }
+  html = withPwaHead(html);
   // Runtime handoff only; never embedded in the published ciphertext wrapper.
   if (html.includes('const SYNC_CONFIG =') && !ADMIN_ONLY) window.__UFUK_UNLOCK_CODE__ = viaAdmin ? res.access : code;
   if (sget(ADMIN_FLAG) === '1') { window.__UFUK_REAL_SESSION__ = ss; html = withPrelude(html); }
@@ -103,14 +144,27 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   fehler.textContent = 'Einen Moment …';
   try {
     const code = document.getElementById('c').value.trim();
-    show(await decryptWith(code), code);
+    show(await decryptWith(code), code, document.getElementById('m').checked);
   } catch (err) { fehler.textContent = 'Der Zugangscode ist nicht richtig. Bitte noch einmal versuchen.'; }
 });
+document.getElementById('vergessen').addEventListener('click', () => {
+  for (const k of [LS_LEARNER, LS_ADMIN]) ldel(k);
+  for (const k of [SESSION_KEY, ADMIN_CODE]) sdel(k);
+  fehler.textContent = ''; document.getElementById('hinweis').textContent = 'Der Code ist auf diesem Gerät vergessen. Du gibst ihn beim nächsten Mal wieder ein.';
+});
 (async () => {
-  const key = ADMIN_ONLY ? ADMIN_CODE : SESSION_KEY, saved = sget(key);
-  if (!saved) return;
-  fehler.textContent = 'Einen Moment …';
-  try { show(await decryptWith(saved), saved); }
-  catch (err) { if (!ADMIN_ONLY) sdel(SESSION_KEY); fehler.textContent = ''; document.documentElement.className = ''; }   // the remembered code failed: now the form may show
+  // order: this tab's code, then a remembered admin code (unless admin was just left in this tab), then the remembered learner code
+  const tries = ADMIN_ONLY ? [['s', ADMIN_CODE], ['l', LS_ADMIN]] : [['s', SESSION_KEY], ...(sget(ADMIN_LEFT) === '1' ? [] : [['l', LS_ADMIN]]), ['l', LS_LEARNER]];
+  for (const [where, key] of tries) {
+    const saved = where === 's' ? sget(key) : lget(key);
+    if (!saved) continue;
+    fehler.textContent = 'Einen Moment …';
+    let res;
+    try { res = await decryptWith(saved); }
+    catch (err) { if (key === SESSION_KEY) sdel(SESSION_KEY); continue; }   // a stale tab code is dropped; a remembered code stays (it may belong to another kind of page) and is replaced when a new code is typed with the box ticked
+    show(res, saved);
+    return;
+  }
+  fehler.textContent = ''; document.documentElement.className = '';   // nothing remembered worked: now the form may show
 })();
 </script></body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "Ufuk Lerndepot",
+  "short_name": "Ufuk Lerndepot",
+  "description": "Ufuks Lernseite für die Prüfung zum Logistikmeister",
+  "lang": "de",
+  "id": "./",
+  "start_url": "lerndepot.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#245B58",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Lernreise", "short_name": "Lernreise", "url": "lerndepot.html#lernreise", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Spiele", "short_name": "Spiele", "url": "lerndepot.html#spiele", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
