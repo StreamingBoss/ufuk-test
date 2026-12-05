@@ -5,7 +5,7 @@
 // range requests. Pages are fetched network-first, so a re-published or retrofitted card replaces the cached copy as soon as there is a connection.
 // VERSION is stamped by tools/site/publish_site.py (hash of the app files); a new version replaces all old caches on activation.
 // Kill switch: publish tools/site/pwa/sw-kill.js as sw.js. It deletes every cache and unregisters itself.
-const VERSION = '025e8fe0c1b4';
+const VERSION = '5e9d4c03f637';
 const PAGES = 'pages-' + VERSION, FONTS = 'fonts-v1', STATUS = 'status-v1';
 const KEEP = [PAGES, FONTS, STATUS];
 const SCOPE = new URL(self.registration.scope);
@@ -56,6 +56,28 @@ async function staleWhileRevalidate(request, cacheName) {
   if (hit) { refresh.catch(() => {}); return hit; }
   return refresh;
 }
+
+// PLAN020: push notifications. The status worker sends the title and text inside the encrypted payload; this public file holds none of them.
+// Every push shows a notification (iPhone and iPad withdraw the permission otherwise). A tap opens the page the payload names, only a page of this site folder.
+const APP_PAGE = /^[a-z0-9-]+\.html$/i;
+const pageFor = (u) => new URL(typeof u === 'string' && APP_PAGE.test(u) ? u : 'lerndepot.html', SCOPE).href;
+const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (_) { d = {}; }
+  if (!d || typeof d !== 'object') d = {};
+  const opts = { body: str(d.body, 300), icon: new URL('icons/icon-192.png', SCOPE).href, badge: new URL('icons/icon-192.png', SCOPE).href, data: { url: pageFor(d.url) } };
+  if (str(d.tag, 40)) opts.tag = str(d.tag, 40);
+  event.waitUntil(self.registration.showNotification(str(d.title, 80) || 'Ufuk Lerndepot', opts));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const wanted = event.notification.data && event.notification.data.url, target = typeof wanted === 'string' && wanted.startsWith(SCOPE.href) ? wanted : pageFor(null);
+  event.waitUntil((async () => {
+    for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) if (c.url.split('#')[0].split('?')[0] === target && 'focus' in c) return c.focus();
+    return self.clients.openWindow(target);
+  })());
+});
 
 const MEDIA = /\.(mp4|m4v|webm|mov|mp3|m4a|ogg|wav)$/i;
 self.addEventListener('fetch', (event) => {
