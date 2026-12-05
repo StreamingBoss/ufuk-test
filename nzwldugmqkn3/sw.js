@@ -5,7 +5,7 @@
 // range requests. Pages are fetched network-first, so a re-published or retrofitted card replaces the cached copy as soon as there is a connection.
 // VERSION is stamped by tools/site/publish_site.py (hash of the app files); a new version replaces all old caches on activation.
 // Kill switch: publish tools/site/pwa/sw-kill.js as sw.js. It deletes every cache and unregisters itself.
-const VERSION = '5e9d4c03f637';
+const VERSION = '85ea3e2ef811';
 const PAGES = 'pages-' + VERSION, FONTS = 'fonts-v1', STATUS = 'status-v1';
 const KEEP = [PAGES, FONTS, STATUS];
 const SCOPE = new URL(self.registration.scope);
